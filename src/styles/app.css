@@ -197,3 +197,29 @@ a { color: var(--accent); }
   font-family: var(--mono); font-size: 11px; font-weight: 600; color: #fff; background: rgba(255, 75, 64, .92);
   padding: 1px 6px; border-radius: 99px; box-shadow: 0 0 12px rgba(255, 75, 64, .6); white-space: nowrap;
 }
+
+/* ---------- phones ---------- */
+@media (max-width: 860px) {
+  .stage { order: 1; }
+  .panel { order: 2; flex: none; }
+}
+@media (max-width: 600px) {
+  .hide-sm { display: none !important; }
+  .topbar { top: 8px; inset-inline: 8px; gap: 6px; }
+  .topbar .btn { height: 34px; padding: 0 10px; font-size: 13px; }
+  .seg button { padding: 0 8px; height: 28px; font-size: 12.5px; }
+  .notice { top: 92px; font-size: 13px; }
+  .timebar { padding: 8px 10px; gap: 8px; }
+  .timebar .commit { display: none; }
+  .panel { padding: 14px 14px 32px; gap: 14px; height: 46%; }
+  .metrics { gap: 6px; }
+  .metric .v { font-size: 16px; }
+  .landing { padding: 32px 16px 56px; }
+  .landing .lead { font-size: 15.5px; }
+  .card { padding: 16px; }
+  .input, .btn.primary { height: 44px; font-size: 16px; }
+  .demo-strip .row { flex-wrap: wrap; }
+}
+@media (hover: none) {
+  .tooltip { display: none; }
+}

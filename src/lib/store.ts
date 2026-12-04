@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { CityModel } from "@/lib/city/types";
+import { platform } from "@/lib/platform";
 
 export type ColorMode = "heat" | "risk" | "district";
 
@@ -94,10 +95,6 @@ export function loadSavedCity(): CityModel | null {
 }
 
 export function downloadCityJson(city: CityModel) {
-  const blob = new Blob([JSON.stringify(city)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `${city.name.replace(/[^\w.-]+/g, "-").replace(/^-+|-+$/g, "") || "city"}.city.json`;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const name = `${city.name.replace(/[^\w.-]+/g, "-").replace(/^-+|-+$/g, "") || "city"}.city.json`;
+  return platform().saveFile(name, JSON.stringify(city));
 }

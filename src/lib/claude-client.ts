@@ -57,7 +57,8 @@ export function buildClaudeRequest(
   return req;
 }
 
-export async function streamClaude(req: ClaudeRequest, onText: (chunk: string) => void, signal?: AbortSignal) {
+/** Default transport: the app's own /api/claude route. The phone build swaps it (see platform.ts). */
+export async function streamClaudeViaApi(req: ClaudeRequest, onText: (fullText: string) => void, signal?: AbortSignal) {
   const res = await fetch("/api/claude", {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -70,9 +71,11 @@ export async function streamClaude(req: ClaudeRequest, onText: (chunk: string) =
   }
   const reader = res.body.getReader();
   const dec = new TextDecoder();
+  let text = "";
   for (;;) {
     const { done, value } = await reader.read();
     if (done) break;
-    onText(dec.decode(value, { stream: true }));
+    text += dec.decode(value, { stream: true });
+    onText(text);
   }
 }

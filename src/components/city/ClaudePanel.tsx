@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { HOTSPOT_THRESHOLD } from "@/lib/city";
 import type { CityModel } from "@/lib/city/types";
-import { buildClaudeRequest, streamClaude, type ClaudeTask } from "@/lib/claude-client";
+import { buildClaudeRequest, type ClaudeTask } from "@/lib/claude-client";
+import { platform } from "@/lib/platform";
 import { useApp } from "@/lib/store";
 import { Markdown } from "./Markdown";
 
@@ -31,7 +32,7 @@ export function ClaudePanel({ city }: { city: CityModel }) {
     setBusy(true);
     try {
       const req = buildClaudeRequest(city, sources, task, task === "ask" && !selected ? null : selected, q);
-      await streamClaude(req, (t) => setAnswer((a) => a + t), ctrl.signal);
+      await platform().streamClaude(req, (full) => setAnswer(full), ctrl.signal);
     } catch (e) {
       if ((e as Error).name !== "AbortError") setError((e as Error).message);
     } finally {

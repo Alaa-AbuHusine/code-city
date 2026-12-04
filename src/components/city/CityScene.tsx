@@ -7,7 +7,7 @@ import type { Building, CityModel, Edge } from "@/lib/city/types";
 import { getState, setState, useApp, type ColorMode } from "@/lib/store";
 import { buildingColor, districtColor } from "./colors";
 
-const LABEL_FONT = "/fonts/ibm-plex-mono-latin-600-normal.woff";
+const LABEL_FONT = `${import.meta.env.BASE_URL}fonts/ibm-plex-mono-latin-600-normal.woff`;
 const SLAB = 0.14; // thickness of one district level
 const CLICK_TOLERANCE = 6; // px of pointer travel still counted as a click
 

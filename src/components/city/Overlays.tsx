@@ -1,11 +1,10 @@
 import { useMemo, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import { HOTSPOT_THRESHOLD } from "@/lib/city";
 import type { CityModel } from "@/lib/city/types";
 import { downloadCityJson, setState, useApp, type ColorMode } from "@/lib/store";
 import { RAMP_CSS } from "./colors";
 
-export function TopBar({ city }: { city: CityModel }) {
+export function TopBar({ city, onHome }: { city: CityModel; onHome: () => void }) {
   const colorMode = useApp((s) => s.colorMode);
   const smellsOnly = useApp((s) => s.smellsOnly);
   const showAllArcs = useApp((s) => s.showAllArcs);
@@ -30,8 +29,8 @@ export function TopBar({ city }: { city: CityModel }) {
 
   return (
     <div className="topbar">
-      <Link to="/" className="btn" style={{ textDecoration: "none", color: "inherit", background: "var(--panel)" }}>→ البداية</Link>
-      <div className="chip">
+      <button className="btn" style={{ background: "var(--panel)" }} onClick={onHome}>→ البداية</button>
+      <div className="chip hide-sm">
         <span className="name">{city.name}</span>
         <span className="badge">{city.mode === "code" ? "كود" : "قاعدة بيانات"}</span>
       </div>
@@ -48,7 +47,7 @@ export function TopBar({ city }: { city: CityModel }) {
       </button>
       <span className="spacer" />
       <input
-        className="input search"
+        className="input search hide-sm"
         dir="auto"
         list="building-ids"
         placeholder={city.mode === "code" ? "ابحث عن ملف…" : "ابحث عن جدول…"}
@@ -62,7 +61,7 @@ export function TopBar({ city }: { city: CityModel }) {
       <datalist id="building-ids">
         {city.buildings.map((b) => <option key={b.id} value={b.id} />)}
       </datalist>
-      <button className="btn" style={{ background: "var(--panel)" }} onClick={() => downloadCityJson(city)} title="تصدير المدينة كملف JSON">تصدير</button>
+      <button className="btn hide-sm" style={{ background: "var(--panel)" }} onClick={() => downloadCityJson(city).catch(() => {})} title="تصدير المدينة كملف JSON">تصدير</button>
     </div>
   );
 }

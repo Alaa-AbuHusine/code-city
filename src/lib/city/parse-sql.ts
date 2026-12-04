@@ -166,7 +166,11 @@ export function parseSql(sql: string, opts: SqlParseOptions = {}): SqlParseResul
     return tables.get(keyOf(schema, name)) ?? findByName(tables, name);
   };
 
-  for (const stmt of splitStatements(sql)) {
+  for (const raw of splitStatements(sql)) {
+    // Tolerate stray text before the statement (e.g. a heading pasted from a report).
+    const lead = /\b(?:CREATE|ALTER)\s/i.exec(raw);
+    if (!lead) continue;
+    const stmt = raw.slice(lead.index);
     let m: RegExpExecArray | null;
     if ((m = CREATE_TABLE.exec(stmt))) {
       const { schema, name } = splitQName(m[1]);

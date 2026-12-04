@@ -111,4 +111,18 @@ describe("parseSql", () => {
     `);
     expect(resolveForeignKeys(tables)).toEqual([{ from: "s2.child", to: "s1.parent", kind: "fk" }]);
   });
+
+  it("ignores stray prose before a statement (text pasted from a PDF report)", () => {
+    const { tables } = parseSql(`
+      DROP TABLE cells CASCADE CONSTRAINTS PURGE;
+      5.2 Table creation (DDL)
+      Parent tables are created first.
+      -- 1. CELLS
+      CREATE TABLE cells (cell_id NUMBER(4) PRIMARY KEY, block_code CHAR(1) NOT NULL);
+      CREATE TABLE prisoners (prisoner_id NUMBER(6) PRIMARY KEY, cell_id NUMBER(4),
+        CONSTRAINT fk_prisoner_cell FOREIGN KEY (cell_id) REFERENCES cells(cell_id));
+    `);
+    expect(tables.map((t) => t.name)).toEqual(["cells", "prisoners"]);
+    expect(resolveForeignKeys(tables)).toEqual([{ from: "public.prisoners", to: "public.cells", kind: "fk" }]);
+  });
 });
